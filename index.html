@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGISTICA - Programación Web</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <!-- Encabezado -->
+        <header>
+            <h1>LOGISTICA</h1>
+        </header>
+
+        <!-- Contenido Principal -->
+        <main>
+            <!-- Sección: Puntos de entrega -->
+            <section class="seccion">
+                <h2>- Puntos de entrega</h2>
+
+                <div class="fila">
+                    <label for="cantidad">Cantidad</label>
+                    <input type="text" id="cantidad" inputmode="numeric" class="input-corto">
+                </div>
+
+                <div class="fila">
+                    <label for="ciudad" id="labelCiudad">Ciudad 1:</label>
+                    <input type="text" id="ciudad" class="input-texto">
+                    <button type="button" id="btnAgregar" class="btn btn-celeste">Agregar</button>
+                </div>
+            </section>
+
+            <!-- Sección: Conexiones -->
+            <section class="seccion">
+                <h2>- Conexiones</h2>
+
+                <div class="fila fila-conexiones">
+                    <label for="conOrigen">De</label>
+                    <select id="conOrigen" class="select-ciudad">
+                        <option value=""></option>
+                    </select>
+
+                    <label for="conDestino">a</label>
+                    <select id="conDestino" class="select-ciudad">
+                        <option value=""></option>
+                    </select>
+
+                    <label for="kilometros">son</label>
+                    <input type="text" id="kilometros" inputmode="decimal" class="input-corto">
+                    <span>Km</span>
+                </div>
+
+                <div class="fila-centro">
+                    <button type="button" id="btnGuardarCon" class="btn btn-celeste">Guardar</button>
+                </div>
+
+                <div class="fila-derecha">
+                    <button type="button" id="btnTerminar" class="btn btn-secundario">Terminar</button>
+                </div>
+            </section>
+
+            <!-- Sección: Mejor Ruta (oculta hasta aplastar Terminar) -->
+            <section id="seccionMejorRuta" class="seccion oculto">
+                <h2>- Mejor Ruta</h2>
+
+                <div class="fila">
+                    <label for="busOrigen">De</label>
+                    <select id="busOrigen" class="select-ciudad">
+                        <option value=""></option>
+                    </select>
+
+                    <label for="busDestino">a</label>
+                    <select id="busDestino" class="select-ciudad">
+                        <option value=""></option>
+                    </select>
+
+                    <button type="button" id="btnCalcular" class="btn btn-calcular">Calcular</button>
+                </div>
+
+                <!-- Resultados -->
+                <div id="seccionResultados" class="resultados oculto">
+                    <p class="titulo-rutas">
+                        RUTAS DESDE <span id="lblOrigen" class="subrayado"></span> a <span id="lblDestino" class="subrayado"></span>
+                    </p>
+
+                    <div class="bloque-resultado">
+                        <p class="etiqueta-res">A : Ruta Directa</p>
+                        <div class="fila-res">
+                            <div id="resDirecta" class="capsula"></div>
+                            <span id="kmDirecta" class="km-res"></span>
+                        </div>
+                    </div>
+
+                    <div class="bloque-resultado">
+                        <p class="etiqueta-res">B : Ruta con nodos intermedios</p>
+                        <div class="fila-res">
+                            <div id="resIntermedia" class="capsula"></div>
+                            <span id="kmIntermedia" class="km-res"></span>
+                        </div>
+                        <div class="fila-posibles">
+                            <div id="posiblesRutas" class="capsula capsula-pequena"></div>
+                            <button type="button" id="btnVerRutas" class="btn btn-ver-rutas oculto">Ver rutas</button>
+                        </div>
+                        <div id="listaRutasB" class="lista-rutas-b oculto"></div>
+                    </div>
+
+                    <div class="bloque-resultado">
+                        <p class="etiqueta-res">
+                            La ruta que mas te conviene es <span id="lblConveniente" class="resaltado"></span>:
+                        </p>
+                        <div class="fila-res">
+                            <div id="resConveniente" class="capsula capsula-final"></div>
+                            <span id="kmConveniente" class="km-res"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Pie de página -->
+        <footer>
+            <p>Programación web</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
